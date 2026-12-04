@@ -1,4 +1,4 @@
-import RFC_9649
+import IETF_RFC_9649
 import Testing
 
 enum `IETF.RFC.9649 Tests` {}

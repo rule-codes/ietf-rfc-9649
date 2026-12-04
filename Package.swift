@@ -12,7 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "RFC 9649", targets: ["RFC 9649"])
+        .library(name: "IETF RFC 9649", targets: ["IETF RFC 9649"])
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/ietf-rfc", branch: "main"),
@@ -20,16 +20,16 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "RFC 9649",
+            name: "IETF RFC 9649",
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "RIFF", package: "microsoft-riff"),
             ]
         ),
         .testTarget(
-            name: "RFC 9649 Tests",
+            name: "IETF RFC 9649 Tests",
             dependencies: [
-                .target(name: "RFC 9649")
+                .target(name: "IETF RFC 9649")
             ]
         ),
     ],
