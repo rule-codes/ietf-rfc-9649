@@ -88,7 +88,7 @@ extension `IETF.RFC.9649 Tests` {
         @Test
         func `A file can be read from its RIFF form`() throws {
             let bytes = `IETF.RFC.9649 Tests`.file([("VP8 ", `IETF.RFC.9649 Tests`.lossy)])
-            #expect(try IETF.RFC.`9649`.File(RIFF.parse(bytes)) == IETF.RFC.`9649`.File(bytes))
+            #expect(try IETF.RFC.`9649`.File(Microsoft.RIFF.parse(bytes)) == IETF.RFC.`9649`.File(bytes))
         }
     }
 }

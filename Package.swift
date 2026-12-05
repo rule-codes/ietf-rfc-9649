@@ -23,7 +23,7 @@ let package = Package(
             name: "IETF RFC 9649",
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
-                .product(name: "RIFF", package: "microsoft-riff"),
+                .product(name: "Microsoft RIFF", package: "microsoft-riff"),
             ]
         ),
         .testTarget(

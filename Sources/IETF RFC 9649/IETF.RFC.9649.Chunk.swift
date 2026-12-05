@@ -1,4 +1,4 @@
-public import RIFF
+public import Microsoft_RIFF
 
 extension IETF.RFC.`9649` {
     /// The chunk types RFC 9649 names, each by its four-byte identifier.
@@ -26,13 +26,13 @@ extension IETF.RFC.`9649` {
 
 extension IETF.RFC.`9649`.Chunk {
     /// The chunk type this identifier names; `nil` for one RFC 9649 does not name.
-    public init?(_ identifier: RIFF.Identifier) {
+    public init?(_ identifier: Microsoft.RIFF.Identifier) {
         guard let chunk = Self.allCases.first(where: { $0.identifier == identifier }) else { return nil }
         self = chunk
     }
 
     /// The four bytes that name this chunk type.
-    public var identifier: RIFF.Identifier {
+    public var identifier: Microsoft.RIFF.Identifier {
         switch self {
         case .lossy: Self.identifier(0x56, 0x50, 0x38, 0x20)
         case .lossless: Self.identifier(0x56, 0x50, 0x38, 0x4C)
@@ -51,8 +51,8 @@ extension IETF.RFC.`9649`.Chunk {
         _ second: UInt8,
         _ third: UInt8,
         _ fourth: UInt8
-    ) -> RIFF.Identifier {
-        RIFF.Identifier(
+    ) -> Microsoft.RIFF.Identifier {
+        Microsoft.RIFF.Identifier(
             Byte(bitPattern: first),
             Byte(bitPattern: second),
             Byte(bitPattern: third),

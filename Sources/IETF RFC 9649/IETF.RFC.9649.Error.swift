@@ -1,9 +1,9 @@
-public import RIFF
+public import Microsoft_RIFF
 
 extension IETF.RFC.`9649` {
     public enum Error: Swift.Error, Hashable, Sendable {
         /// The bytes are no RIFF file, or they end before a header or a chunk they announce does.
-        case riff(RIFF.Error)
+        case riff(Microsoft.RIFF.Error)
         /// The RIFF form's type is not `WEBP`.
         case form
         /// The form has no chunks, or its first chunk is not `VP8 `, `VP8L` or `VP8X`.

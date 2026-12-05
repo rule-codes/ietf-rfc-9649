@@ -1,4 +1,4 @@
-public import RIFF
+public import Microsoft_RIFF
 
 extension IETF.RFC.`9649` {
     /// A WebP file: its header and every chunk of its RIFF form in order, the header's own chunk first.
@@ -6,12 +6,12 @@ extension IETF.RFC.`9649` {
     /// Image data is kept as bytes and not decoded.
     public struct File: Hashable, Sendable {
         public let header: Header
-        public let chunks: [RIFF.Chunk]
+        public let chunks: [Microsoft.RIFF.Chunk]
 
         /// Reads a WebP form. Fails with `.form` when its type is not `WEBP`, with `.header` when it has no
         /// chunks or its first chunk is not one of the three headers, and with `.lossy`, `.lossless` or
         /// `.extended` when that header cannot be read.
-        public init(_ form: RIFF.Form) throws(Error) {
+        public init(_ form: Microsoft.RIFF.Form) throws(Error) {
             guard form.type == IETF.RFC.`9649`.form else { throw .form }
             guard let first = form.chunks.first, let kind = Chunk(first.identifier) else { throw .header }
             let data = first.data.map(\.bitPattern)
@@ -27,9 +27,9 @@ extension IETF.RFC.`9649` {
         /// Reads the bytes of a `.webp` file. Fails with `.riff` when they are no complete RIFF file,
         /// and otherwise as reading their form does.
         public init(_ bytes: [Byte]) throws(Error) {
-            let form: RIFF.Form
+            let form: Microsoft.RIFF.Form
             do {
-                form = try RIFF.parse(bytes)
+                form = try Microsoft.RIFF.parse(bytes)
             } catch {
                 throw .riff(error)
             }
@@ -46,7 +46,7 @@ extension IETF.RFC.`9649`.File {
     public var height: Int { header.height }
 
     /// The first chunk of this type, if there is one.
-    public func chunk(_ kind: IETF.RFC.`9649`.Chunk) -> RIFF.Chunk? {
+    public func chunk(_ kind: IETF.RFC.`9649`.Chunk) -> Microsoft.RIFF.Chunk? {
         chunks.first { $0.identifier == kind.identifier }
     }
 }
