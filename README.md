@@ -1,10 +1,10 @@
 # ietf-rfc-9649
 
-Use this package when you need to know what a WebP file is without decoding its pixels: which of the three formats it uses, the size of its canvas, what an extended file announces, and its chunks as bytes. Read one with `IETF.RFC.`9649`.File(_:)` from the bytes of a `.webp` file, or from a `RIFF.Form` that swift-riff has already read. `IETF.RFC.`9649`.Header` gives the format and the canvas, `IETF.RFC.`9649`.Chunk` names the nine chunk types RFC 9649 defines, and `IETF.RFC.`9649`.Features` holds the flags of a `VP8X` header. Decoding image data is out of scope.
+Use this package when you need to know what a WebP file is without decoding its pixels: which of the three formats it uses, the size of its canvas, what an extended file announces, and its chunks as bytes. Read one with `IETF.RFC.`9649`.File(_:)` from the bytes of a `.webp` file, or from a `RIFF.Form` that RIFF has already read. `IETF.RFC.`9649`.Header` gives the format and the canvas, `IETF.RFC.`9649`.Chunk` names the nine chunk types RFC 9649 defines, and `IETF.RFC.`9649`.Features` holds the flags of a `VP8X` header. Decoding image data is out of scope.
 
 ## Laws
 
-- Bytes are read as a RIFF file by swift-riff. When they do not start with `RIFF`, or end before a header or a chunk they announce does, the file is refused as `riff` with the `RIFF.Error`. Bytes after the announced end are ignored.
+- Bytes are read as a RIFF file by RIFF. When they do not start with `RIFF`, or end before a header or a chunk they announce does, the file is refused as `riff` with the `RIFF.Error`. Bytes after the announced end are ignored.
 - A form whose type is not `WEBP` is refused as `form`.
 - The first chunk decides the format: `VP8 ` is the simple lossy format, `VP8L` the lossless format and `VP8X` the extended format. A form with no chunks, or with any other chunk first, is refused as `header`.
 - A `VP8 ` chunk must hold a key frame: the lowest bit of its frame tag is 0, the start code `9D 01 2A` follows, then the width and the height in fourteen bits each. The two scale bits above each are not part of the size. Otherwise it is refused as `lossy`.
