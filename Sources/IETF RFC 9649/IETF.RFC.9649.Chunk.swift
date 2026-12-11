@@ -1,37 +1,25 @@
 public import Microsoft_RIFF
 
 extension IETF.RFC.`9649` {
-    /// The chunk types RFC 9649 names, each by its four-byte identifier.
-    public enum Chunk: Hashable, Sendable, CaseIterable {
-        /// `VP8 `: a lossy bitstream.
+    @frozen public enum Chunk: Hashable, Sendable, CaseIterable {
         case lossy
-        /// `VP8L`: a lossless bitstream.
         case lossless
-        /// `VP8X`: the header of the extended format.
         case extended
-        /// `ALPH`: the alpha of a lossy bitstream.
         case alpha
-        /// `ANIM`: the background color and loop count of an animation.
         case animation
-        /// `ANMF`: one frame of an animation.
         case frame
-        /// `ICCP`: an ICC color profile.
         case profile
-        /// `EXIF`: Exif metadata.
         case exif
-        /// `XMP `: XMP metadata.
         case xmp
     }
 }
 
 extension IETF.RFC.`9649`.Chunk {
-    /// The chunk type this identifier names; `nil` for one RFC 9649 does not name.
     public init?(_ identifier: Microsoft.RIFF.Identifier) {
         guard let chunk = Self.allCases.first(where: { $0.identifier == identifier }) else { return nil }
         self = chunk
     }
 
-    /// The four bytes that name this chunk type.
     public var identifier: Microsoft.RIFF.Identifier {
         switch self {
         case .lossy: Self.identifier(0x56, 0x50, 0x38, 0x20)

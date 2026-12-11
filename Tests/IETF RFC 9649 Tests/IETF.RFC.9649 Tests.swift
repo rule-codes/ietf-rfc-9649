@@ -8,7 +8,6 @@ extension `IETF.RFC.9649 Tests` {
         (0..<count).map { UInt8(truncatingIfNeeded: value >> ($0 * 8)) }
     }
 
-    /// The bytes of a RIFF file of this form type and these chunks, each padded to an even length, built by hand.
     fileprivate static func file(_ chunks: [(String, [UInt8])], type: String = "WEBP") -> [Byte] {
         var body = Array(type.utf8)
         for (identifier, data) in chunks {
@@ -18,13 +17,10 @@ extension `IETF.RFC.9649 Tests` {
         return (Array("RIFF".utf8) + little(body.count, 4) + body).map(Byte.init(bitPattern:))
     }
 
-    /// A lossy key frame of 300 by 200, its width carrying a scale of 1 in its top bits.
     fileprivate static let lossy: [UInt8] = [0x10, 0x02, 0x00, 0x9D, 0x01, 0x2A, 0x2C, 0x41, 0xC8, 0x00]
 
-    /// A lossless header of 400 by 300 that says it uses alpha.
     fileprivate static let lossless: [UInt8] = [0x2F] + little(399 | 299 << 14 | 1 << 28, 4)
 
-    /// An extended header of 1024 by 768 with alpha and Exif.
     fileprivate static let extended: [UInt8] = [0x18, 0, 0, 0] + little(1023, 3) + little(767, 3)
 }
 
