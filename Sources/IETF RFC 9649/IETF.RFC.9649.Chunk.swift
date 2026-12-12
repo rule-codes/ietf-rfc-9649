@@ -16,8 +16,14 @@ extension IETF.RFC.`9649` {
 
 extension IETF.RFC.`9649`.Chunk {
     public init?(_ identifier: Microsoft.RIFF.Identifier) {
-        guard let chunk = Self.allCases.first(where: { $0.identifier == identifier }) else { return nil }
-        self = chunk
+        let chunks: Swift.InlineArray<9, Self> = [
+            .lossy, .lossless, .extended, .alpha, .animation, .frame, .profile, .exif, .xmp,
+        ]
+        for index in chunks.indices where chunks[index].identifier == identifier {
+            self = chunks[index]
+            return
+        }
+        return nil
     }
 
     public var identifier: Microsoft.RIFF.Identifier {
