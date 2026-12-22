@@ -1,5 +1,5 @@
 extension IETF.RFC.`9649` {
-    @frozen public enum Header: Hashable, Sendable {
+    @frozen public enum Header: Hashable {
         case lossy(width: Int, height: Int)
         case lossless(width: Int, height: Int, alpha: Bool)
         case extended(width: Int, height: Int, features: Features)

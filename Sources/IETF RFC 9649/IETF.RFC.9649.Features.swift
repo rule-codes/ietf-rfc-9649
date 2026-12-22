@@ -1,5 +1,5 @@
 extension IETF.RFC.`9649` {
-    @frozen public struct Features: OptionSet, Hashable, Sendable {
+    @frozen public struct Features: OptionSet, Hashable {
         public let rawValue: UInt8
 
         public init(rawValue: UInt8) {

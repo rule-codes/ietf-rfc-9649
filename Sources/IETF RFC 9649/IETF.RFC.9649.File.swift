@@ -1,7 +1,7 @@
 public import Microsoft_RIFF
 
 extension IETF.RFC.`9649` {
-    @frozen public struct File: Hashable, Sendable {
+    @frozen public struct File: Hashable {
         public let header: Header
         public let chunks: [Microsoft.RIFF.Chunk]
 

@@ -1,7 +1,7 @@
 public import Microsoft_RIFF
 
 extension IETF.RFC.`9649` {
-    @frozen public enum Chunk: Hashable, Sendable, CaseIterable {
+    @frozen public enum Chunk: Hashable, CaseIterable {
         case lossy
         case lossless
         case extended

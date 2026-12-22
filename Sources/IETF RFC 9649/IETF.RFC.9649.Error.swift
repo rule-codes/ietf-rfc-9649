@@ -1,7 +1,7 @@
 public import Microsoft_RIFF
 
 extension IETF.RFC.`9649` {
-    @frozen public enum Error: Swift.Error, Hashable, Sendable {
+    @frozen public enum Error: Swift.Error, Hashable {
         case riff(Microsoft.RIFF.Error)
         case form
         case header
