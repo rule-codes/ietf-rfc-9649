@@ -2,7 +2,7 @@ public import IETF_RFC
 public import Microsoft_RIFF
 
 extension IETF.RFC {
-    @frozen public enum `9649` {}
+    public enum `9649` {}
 }
 
 extension IETF.RFC.`9649` {
